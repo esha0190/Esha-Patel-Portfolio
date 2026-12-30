@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Vollkorn:wght@500&display=swap');
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter:Regular';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope:Regular';
+  src: url('https://static.figma.com/font/Manrope_wght__1') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agency FB:Bold';
+  src: url('/fonts/Agency_FB-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue ME Bold';
+  src: url('/fonts/Helvetica_Neue_ME-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agency FB Local Regular';
+  src: url('/fonts/AgencyFB-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue Light';
+  src: url('/fonts/Helvetica_Neue-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Helvetica Neue Light', 'Helvetica Neue', Arial, sans-serif;
+  --font-body-bold: 'Helvetica Neue ME Bold', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Agency FB Local Regular', 'Arial Narrow', sans-serif;
+  --font-display-bold: 'Agency FB:Bold', 'Arial Narrow', sans-serif;
+  --font-manrope: 'Manrope:Regular', Arial, sans-serif;
+}
+
+@utility header-edge-refraction {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (backdrop-filter: url('#portfolio-header-refraction')) {
+      backdrop-filter: url('#portfolio-header-refraction');
+      mask-image: linear-gradient(to bottom, black 2px, transparent 10px, transparent calc(100% - 10px), black calc(100% - 2px));
+    }
+  }
+}
+
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+/* The five Figma Smart Animate states share a 2s linear interval. */
+@keyframes glow-ellipse-4 {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-51.309326px, 309.484375px); }
+  40% { transform: translate(-799.772949px, 74.112976px); }
+  60%, 80% { transform: translate(-365.68042px, 32.577209px); }
+}
+
+@keyframes glow-ellipse-5 {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(102.618683px, -322.515289px); }
+  40% { transform: translate(743.227081px, 208.494477px); }
+  60% { transform: translate(495.175323px, -248.401947px); }
+  80% { transform: translate(1074.236969px, 166.958771px); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
